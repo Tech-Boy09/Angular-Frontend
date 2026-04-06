@@ -1,0 +1,66 @@
+<div class="chat-container">
+
+  <!-- 🔝 HEADER -->
+  <div class="top-bar">
+    <button class="back-btn" (click)="goBack()">⬅</button>
+
+    <div class="user-info">
+      <div class="avatar">👤</div>
+      <div>
+        <div class="name">Chat User</div>
+        <div class="status">online</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 💬 CHAT -->
+  <div class="chat-box" #chatBox>
+
+    <div *ngFor="let msg of messages; let i = index"
+      class="msg-wrapper"
+      [ngClass]="{
+        'my-wrapper': msg.sender_id == currentUserId,
+        'other-wrapper': msg.sender_id != currentUserId
+      }">
+
+      <div class="message"
+        [ngClass]="{
+          'my-message': msg.sender_id == currentUserId,
+          'other-message': msg.sender_id != currentUserId
+        }">
+
+        {{ msg.message }}
+
+        <div class="meta">
+
+          <span class="time">
+            {{ msg.created_at ? (msg.created_at | date:'shortTime') : '' }}
+          </span>
+
+          <!-- ✅ TICKS -->
+          <span *ngIf="msg.sender_id == currentUserId" class="ticks">
+            <span [ngClass]="msg.is_read ? 'double blue' : 'double'">✔✔</span>
+          </span>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- ✍️ INPUT -->
+  <div class="chat-input">
+
+    <input 
+      [(ngModel)]="newMessage"
+      (keyup.enter)="send()"
+      placeholder="Type a message..."
+    />
+
+    <button (click)="send()">➤</button>
+
+  </div>
+
+</div>

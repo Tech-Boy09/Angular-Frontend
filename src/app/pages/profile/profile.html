@@ -1,0 +1,66 @@
+<div class="profile-container">
+
+  <!-- HEADER -->
+  <div class="profile-header">
+
+    <div class="avatar-wrapper">
+      <img 
+        [src]="previewImage || 'assets/default-user.png'" 
+        class="avatar"
+      />
+
+      <input type="file" (change)="onFileSelect($event)" hidden #fileInput>
+      <button class="edit-btn" (click)="fileInput.click()">✏️</button>
+    </div>
+
+    <div>
+      <h2>{{ profile.first_name }}</h2>
+      <p>{{ profile.email }}</p>
+    </div>
+
+  </div>
+
+  <!-- FORM -->
+  <div class="profile-card">
+
+    <div class="row">
+      <div class="field">
+        <label>Mobile Number</label>
+        <input [(ngModel)]="profile.mobile">
+      </div>
+
+      <div class="field">
+        <label>Experience</label>
+        <input [(ngModel)]="profile.experience">
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="field">
+        <label>Address</label>
+        <input [(ngModel)]="profile.address">
+      </div>
+
+      <div class="field">
+        <label>Present Address</label>
+        <input [(ngModel)]="profile.present_address">
+      </div>
+    </div>
+
+    <div class="field">
+      <label>Skills</label>
+      <input [(ngModel)]="profile.skills">
+    </div>
+
+    <div class="field">
+      <label>Description</label>
+      <textarea [(ngModel)]="profile.description"></textarea>
+    </div>
+
+    <button class="save-btn" (click)="updateProfile()">
+      Update Profile
+    </button>
+
+  </div>
+
+</div>

@@ -1,0 +1,14 @@
+<div class="notif-page">
+
+  <h2>Notifications</h2>
+
+  <div *ngIf="notifications.length === 0">
+    No notifications yet
+  </div>
+
+  <div *ngFor="let n of notifications" class="notif-card">
+    <p>{{ n.message }}</p>
+    <small>{{ n.created_at | date:'short' }}</small>
+  </div>
+
+</div>

@@ -1,0 +1,126 @@
+<div class="auth-page">
+  <div class="auth-card">
+    <h2>HireHelper – Create Account</h2>
+    <p class="subtitle">Register to start managing your on-demand tasks.</p>
+
+    <form (ngSubmit)="onSubmit()" #registerForm="ngForm" novalidate>
+
+      <!-- NAME ROW -->
+      <div class="form-row">
+        <div class="form-group">
+          <label for="first_name">First Name</label>
+          <input
+            id="first_name"
+            type="text"
+            name="first_name"
+            [(ngModel)]="first_name"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="last_name">Last Name</label>
+          <input
+            id="last_name"
+            type="text"
+            name="last_name"
+            [(ngModel)]="last_name"
+            required
+          />
+        </div>
+      </div>
+
+      <!-- EMAIL -->
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input
+          id="email"
+          type="email"
+          name="email"
+          [(ngModel)]="email"
+          required
+        />
+      </div>
+
+      <!-- PASSWORD -->
+      <div class="form-group password-field">
+        <label>Password</label>
+
+        <input
+          [type]="showPassword ? 'text' : 'password'"
+          name="password"
+          [(ngModel)]="password"
+          required
+          minlength="6"
+        />
+
+        <!-- 👁️ -->
+        <span class="eye-icon" (click)="togglePassword()">
+          <svg *ngIf="!showPassword" xmlns="http://www.w3.org/2000/svg" 
+      width="20" height="20" fill="none" stroke="currentColor" 
+      stroke-width="2" viewBox="0 0 24 24">
+      <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+      <circle cx="12" cy="12" r="3"/>
+    </svg>
+
+    <!-- HIDE PASSWORD -->
+    <svg *ngIf="showPassword" xmlns="http://www.w3.org/2000/svg" 
+      width="20" height="20" fill="none" stroke="currentColor" 
+      stroke-width="2" viewBox="0 0 24 24">
+      <path d="M17.94 17.94A10.94 10.94 0 0112 20C5 20 1 12 1 12a21.77 21.77 0 015.06-6.94"/>
+      <path d="M1 1l22 22"/>
+      <path d="M9.53 9.53A3 3 0 0012 15a3 3 0 002.47-5.47"/>
+    </svg>
+        </span>
+      </div>
+
+      <!-- CONFIRM PASSWORD -->
+      <div class="form-group password-field">
+        <label>Confirm Password</label>
+
+        <input
+          [type]="showConfirmPassword ? 'text' : 'password'"
+          name="confirmPassword"
+          [(ngModel)]="confirmPassword"
+          required
+        />
+
+        <!-- 👁️ -->
+        <span class="eye-icon" (click)="toggleConfirmPassword()">
+          <svg *ngIf="!showConfirmPassword" xmlns="http://www.w3.org/2000/svg"
+            width="20" height="20" fill="none" stroke="currentColor"
+            stroke-width="2" viewBox="0 0 24 24">
+            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+            <circle cx="12" cy="12" r="3"/>
+          </svg>
+
+          <svg *ngIf="showConfirmPassword" xmlns="http://www.w3.org/2000/svg"
+            width="20" height="20" fill="none" stroke="currentColor"
+            stroke-width="2" viewBox="0 0 24 24">
+            <path d="M17.94 17.94A10.94 10.94 0 0112 20C5 20 1 12 1 12a21.77 21.77 0 015.06-6.94"/>
+      <path d="M1 1l22 22"/>
+      <path d="M9.53 9.53A3 3 0 0012 15a3 3 0 002.47-5.47"/>
+      <circle cx="12" cy="12" r="3"/>
+          </svg>
+        </span>
+      </div>
+
+      <!-- ALERTS -->
+      <div *ngIf="error" class="alert error">{{ error }}</div>
+      <div *ngIf="message" class="alert success">{{ message }}</div>
+
+      <!-- BUTTON -->
+      <button type="submit" [disabled]="loading">
+        {{ loading ? 'Registering...' : 'Register' }}
+      </button>
+
+    </form>
+
+    <!-- SWITCH -->
+    <p class="switch-link">
+      Already have an account?
+      <a routerLink="/login">Login</a>
+    </p>
+
+  </div>
+</div>

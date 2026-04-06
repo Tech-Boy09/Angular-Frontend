@@ -1,0 +1,23 @@
+:root {
+  --primary-color: #2563eb;
+
+  --bg-color: #f6f8fa;
+  --card-bg: #ffffff;
+  --text-color: #24292f;
+  --border-color: #d0d7de;
+  --sidebar-bg: #ffffff;
+}
+
+.dark {
+  --bg-color: #0d1117;
+  --card-bg: #161b22;
+  --text-color: #e6edf3;
+  --border-color: #30363d;
+  --sidebar-bg: #010409;
+}
+
+/* GLOBAL */
+body {
+  background: var(--bg-color);
+  color: var(--text-color);
+}

@@ -1,0 +1,78 @@
+<div class="tasks-page">
+
+  <h2 class="heading">Explore Tasks</h2>
+
+  <!-- 🔥 LOADING -->
+  <div *ngIf="loading" class="loading-state">
+    <div class="spinner"></div>
+    <p>Loading tasks...</p>
+  </div>
+
+  <!-- 🔥 ERROR -->
+  <div *ngIf="!loading && errorMessage" class="error-message">
+    {{ errorMessage }}
+  </div>
+
+  <!-- 🔥 NO TASK -->
+  <div *ngIf="!loading && tasks.length === 0" class="no-task">
+    No tasks available.
+  </div>
+
+  <!-- 🔥 TASK GRID -->
+  <div *ngIf="!loading && tasks.length > 0" class="task-grid">
+
+    <div class="task-card" *ngFor="let task of tasks">
+
+      <!-- 🔥 IMAGE -->
+      <img 
+        [src]="task.picture ? 'http://localhost:5000' + task.picture : 'https://via.placeholder.com/400x200?text=No+Image'"
+        class="task-img"
+      />
+
+      <!-- 🔥 CONTENT -->
+      <div class="task-content">
+
+        <h3 class="title">{{ task.title }}</h3>
+
+        <p class="desc">
+          {{ task.description }}
+        </p>
+
+        <div class="meta">
+          <span><b>📍</b> {{ task.location }}</span>
+          <span><b>⏰</b> {{ task.start_time | date:'medium' }}</span>
+        </div>
+
+        <p class="status">
+          Status: 
+          <span 
+            [ngClass]="{
+              'open': task.status === 'OPEN',
+              'closed': task.status === 'CLOSED'
+            }">
+            {{ task.status }}
+          </span>
+        </p>
+
+        <!-- 🔥 REQUEST BUTTON -->
+        <button
+          class="request-btn"
+          (click)="onRequest(task.id)"
+          [disabled]="task.status !== 'OPEN' || requestedTasks.has(task.id)"
+        >
+          {{
+            task.status !== 'OPEN'
+              ? 'Closed'
+              : requestedTasks.has(task.id)
+              ? 'Requested'
+              : (requestingTaskId === task.id ? 'Sending...' : 'Request')
+          }}
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

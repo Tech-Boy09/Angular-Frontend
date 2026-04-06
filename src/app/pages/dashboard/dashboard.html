@@ -1,0 +1,183 @@
+<div class="dashboard">
+
+  <!-- 🔥 HERO (FULL IMAGE LIKE REAL WEBSITE) -->
+  <section class="hero">
+
+    <div class="overlay"></div>
+
+    <div class="hero-center">
+
+      <h1>
+        Find freelancers who can help you build what's next 🚀
+      </h1>
+
+      <p>
+        Post tasks, hire helpers, and get work done faster with HireHelper.
+      </p>
+
+      
+
+    </div>
+
+  </section>
+
+
+  <!-- 📊 STATS -->
+  <section class="stats">
+
+    <div class="card">
+      <h2>{{tasks.length}}</h2>
+      <p>Total Tasks</p>
+    </div>
+
+    <div class="card">
+      <h2>{{tasks.length}}</h2>
+      <p>My Tasks</p>
+    </div>
+
+    <div class="card">
+      <h2>0</h2>
+      <p>Completed</p>
+    </div>
+
+  </section>
+
+
+  <!-- 🔵 POST CTA -->
+  <section class="post-section">
+
+    <h2>Need help with something?</h2>
+
+    <button routerLink="/add-task" class="post-btn">
+      ➕ Post Your Task
+    </button>
+
+  </section>
+
+
+  <!-- 🟢 EXPLORE (ONLY GREEN HERE ✅) -->
+  <section class="explore-section">
+
+    <h2>Explore Jobs & Opportunities</h2>
+    <p>Find tasks that match your skills and start earning.</p>
+
+    <button routerLink="/feed" class="explore-btn-main">
+      🔍 Explore Jobs
+    </button>
+
+  </section>
+
+
+  <!-- 📌 RECENT TASKS -->
+  <section class="tasks">
+
+    <h2>Recent Tasks</h2>
+
+    <div *ngIf="tasks.length === 0" class="empty">
+      No tasks yet. Start by posting one 🚀
+    </div>
+
+    <div class="task-grid">
+
+      <div *ngFor="let task of tasks" class="task-card">
+
+        <div class="task-img">
+          <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png">
+        </div>
+
+        <div>
+          <h3>{{task.title}}</h3>
+          <p>{{task.description}}</p>
+
+          <div class="task-footer">
+            <span>📍 {{task.location}}</span>
+            <span>⏰ {{task.start_time}}</span>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- 🔻 FOOTER -->
+  <footer class="footer">
+
+    <h3>HireHelper</h3>
+    <p>Connecting people with trusted helpers for everyday tasks.</p>
+
+    <small>© 2026 HireHelper • All rights reserved</small>
+
+  </footer>
+
+</div>
+
+
+<!-- ✅ PROFILE POPUP (UNCHANGED + SAFE) -->
+<div class="profile-overlay" *ngIf="showProfilePopup">
+
+  <div class="profile-modal">
+
+    <h2>Complete Your Profile</h2>
+    <p class="subtitle">This helps others trust and hire you faster</p>
+
+    <form (ngSubmit)="saveProfile()" enctype="multipart/form-data">
+
+      <div class="grid">
+
+        <div class="field">
+          <label>First Name</label>
+          <input type="text" [value]="user?.first_name" disabled />
+        </div>
+
+        <div class="field">
+          <label>Email</label>
+          <input type="email" [value]="user?.email" disabled />
+        </div>
+
+        <div class="field">
+          <label>Mobile</label>
+          <input type="text" [(ngModel)]="profile.mobile" name="mobile" required />
+        </div>
+
+        <div class="field">
+          <label>Experience</label>
+          <input type="text" [(ngModel)]="profile.experience" name="experience" />
+        </div>
+
+        <div class="field full">
+          <label>Address</label>
+          <input type="text" [(ngModel)]="profile.address" name="address" required />
+        </div>
+
+        <div class="field full">
+          <label>Present Address</label>
+          <input type="text" [(ngModel)]="profile.present_address" name="present_address" required />
+        </div>
+
+        <div class="field full">
+          <label>Skills</label>
+          <input type="text" [(ngModel)]="profile.skills" name="skills" />
+        </div>
+
+        <div class="field full">
+          <label>About You</label>
+          <textarea [(ngModel)]="profile.description" name="description"></textarea>
+        </div>
+
+        <div class="field full">
+          <label>Profile Image</label>
+          <input type="file" (change)="onFileSelect($event)" />
+        </div>
+
+      </div>
+
+      <button type="submit" class="save-btn">Save Profile</button>
+
+    </form>
+
+  </div>
+
+</div>

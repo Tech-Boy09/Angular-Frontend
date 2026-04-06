@@ -1,0 +1,35 @@
+<div class="tasks-page">
+
+  <div class="page-header">
+    <h2>Received Requests</h2>
+    <button routerLink="/my-requests">📩 My Requests</button>
+  </div>
+
+  <div *ngIf="requests.length === 0">
+    No requests yet
+  </div>
+
+  <div class="task-grid">
+
+    <div class="task-card" *ngFor="let r of requests">
+
+      <h3>{{ r.title }}</h3>
+      <p><b>User:</b> {{ r.first_name }}</p>
+      <p>Status: {{ r.status }}</p>
+
+      <button (click)="viewProfile(r)">👁 Profile</button>
+
+      <div *ngIf="r.status === 'PENDING'">
+        <button (click)="acceptRequest(r.id)">Accept</button>
+        <button (click)="rejectRequest(r.id)">Reject</button>
+      </div>
+
+      <div *ngIf="r.status === 'ACCEPTED'">
+        <button (click)="openChat(r)">💬 Chat</button>
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

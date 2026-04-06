@@ -1,0 +1,80 @@
+.settings {
+  max-width: 600px;
+}
+
+/* CARD */
+.card {
+  background: var(--card-bg, #ffffff);
+  padding: 20px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+/* INPUT */
+input {
+  display: block;
+  width: 100%;
+  padding: 10px;
+  margin: 10px 0;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  outline: none;
+  transition: 0.2s;
+}
+
+input:focus {
+  border-color: var(--primary-color);
+}
+
+/* BUTTON */
+button {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 8px;
+  background: var(--primary-color);
+  color: white;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+button:hover {
+  background: #1d4ed8;
+}
+
+/* COLORS */
+.colors {
+  display: flex;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.color {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: 0.2s;
+  border: 2px solid transparent;
+}
+
+.color:hover {
+  transform: scale(1.1);
+  border: 2px solid #00000020;
+}
+
+/* COLOR OPTIONS */
+.blue { background: #2563eb; }
+.green { background: #16a34a; }
+.purple { background: #7c3aed; }
+.red { background: #dc2626; }
+
+/* SELECT DROPDOWN */
+select {
+  width: 100%;
+  padding: 10px;
+  border-radius: 8px;
+  margin-top: 10px;
+  border: 1px solid #ddd;
+  cursor: pointer;
+}

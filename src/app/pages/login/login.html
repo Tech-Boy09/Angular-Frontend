@@ -1,0 +1,68 @@
+<div class="auth-page">
+  <div class="auth-card">
+    <h2>HireHelper – Login</h2>
+    <p class="subtitle">Sign in to access your task dashboard.</p>
+
+    <form (ngSubmit)="onSubmit()" #loginForm="ngForm" novalidate>
+
+      <!-- EMAIL -->
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input
+          id="email"
+          type="email"
+          name="email"
+          [(ngModel)]="email"
+          required
+        />
+      </div>
+
+      <!-- PASSWORD WITH EYE -->
+      <div class="form-group password-field">
+        <label for="password">Password</label>
+
+        <input
+          id="password"
+          [type]="showPassword ? 'text' : 'password'"
+          name="password"
+          [(ngModel)]="password"
+          required
+        />
+
+        <!-- 👁️ ICON -->
+        <span class="eye-icon" (click)="togglePassword()">
+          <svg *ngIf="!showPassword" xmlns="http://www.w3.org/2000/svg" 
+      width="20" height="20" fill="none" stroke="currentColor" 
+      stroke-width="2" viewBox="0 0 24 24">
+      <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+      <circle cx="12" cy="12" r="3"/>
+    </svg>
+
+    <!-- HIDE PASSWORD -->
+    <svg *ngIf="showPassword" xmlns="http://www.w3.org/2000/svg" 
+      width="20" height="20" fill="none" stroke="currentColor" 
+      stroke-width="2" viewBox="0 0 24 24">
+      <path d="M17.94 17.94A10.94 10.94 0 0112 20C5 20 1 12 1 12a21.77 21.77 0 015.06-6.94"/>
+      <path d="M1 1l22 22"/>
+      <path d="M9.53 9.53A3 3 0 0012 15a3 3 0 002.47-5.47"/>
+    </svg>
+        </span>
+      </div>
+
+      <!-- ERROR -->
+      <div *ngIf="error" class="alert error">{{ error }}</div>
+
+      <!-- BUTTON -->
+      <button type="submit" [disabled]="loading">
+        {{ loading ? 'Logging in...' : 'Login' }}
+      </button>
+
+    </form>
+
+    <!-- SWITCH -->
+    <p class="switch-link">
+      Don’t have an account?
+      <a (click)="goToRegister()">Register</a>
+    </p>
+  </div>
+</div>

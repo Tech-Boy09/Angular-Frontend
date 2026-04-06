@@ -1,0 +1,392 @@
+/* 🌍 ROOT */
+:root {
+  --primary: #2563eb;   /* BLUE for main CTA */
+  --green: #22c55e;
+  --green-dark: #16a34a;
+  --bg: #f5f7fb;
+  --card: #ffffff;
+  --text: #1f2937;
+  --border: #e5e7eb;
+}
+
+/* MAIN */
+.dashboard {
+  background: var(--bg);
+  min-height: 100vh;
+  font-family: 'Inter', sans-serif;
+}
+
+/* ================= HERO (IMAGE BASED) ================= */
+
+.hero {
+  position: relative;
+  height: 80vh;
+
+  background: url('https://images.unsplash.com/photo-1521737604893-d14cc237f11d')
+    center/cover no-repeat;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  color: white;
+  text-align: center;
+}
+
+/* DARK OVERLAY */
+.overlay {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.6);
+}
+
+/* CONTENT */
+.hero-center {
+  position: relative;
+  max-width: 700px;
+  z-index: 2;
+}
+
+.hero h1 {
+  font-size: 42px;
+  font-weight: 700;
+  animation: fadeUp 1s ease;
+}
+
+.hero p {
+  margin-top: 10px;
+  font-size: 18px;
+  opacity: 0.9;
+}
+
+/* MAIN HERO BUTTON */
+.post-main-btn {
+  margin-top: 20px;
+  padding: 14px 30px;
+
+  background: var(--primary);
+  color: white;
+
+  border: none;
+  border-radius: 10px;
+
+  font-weight: 600;
+  cursor: pointer;
+
+  box-shadow: 0 0 20px rgba(37,99,235,0.5);
+  transition: 0.3s;
+}
+
+.post-main-btn:hover {
+  transform: scale(1.08);
+}
+
+/* ================= STATS ================= */
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  padding: 40px;
+}
+
+.card {
+  background: var(--card);
+  padding: 30px;
+  border-radius: 14px;
+  text-align: center;
+
+  box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+  transition: 0.3s;
+}
+
+.card h2 {
+  font-size: 32px;
+  color: var(--primary);
+}
+
+.card:hover {
+  transform: translateY(-8px);
+}
+
+/* ================= POST SECTION ================= */
+
+.post-section {
+  text-align: center;
+  padding: 60px 20px;
+}
+
+.post-btn {
+  margin-top: 15px;
+  padding: 16px 34px;
+
+  background: #2563eb;
+  color: white;
+
+  border: none;
+  border-radius: 12px;
+
+  font-size: 16px;
+  font-weight: 600;
+
+  box-shadow: 0 0 25px rgba(37,99,235,0.6);
+  transition: 0.3s;
+}
+
+.post-btn:hover {
+  transform: scale(1.1);
+}
+
+/* ================= EXPLORE SECTION (ONLY GREEN) ================= */
+
+.explore-section {
+  background: linear-gradient(135deg, #22c55e, #16a34a);
+  color: white;
+
+  text-align: center;
+  padding: 60px 40px;
+
+  margin-top: 30px;
+}
+
+/* FIX TEXT VISIBILITY */
+.explore-section h2 {
+  font-size: 28px;
+  font-weight: 700;
+  opacity: 1; /* 🔥 FIX */
+}
+
+.explore-section p {
+  margin-top: 10px;
+  opacity: 1; /* 🔥 FIX */
+  font-size: 16px;
+}
+
+/* BUTTON FIX */
+.explore-btn-main {
+  margin-top: 20px;
+  padding: 14px 30px;
+
+  background: #ffffff;
+  color: #16a34a;
+
+  border: none;
+  border-radius: 10px;
+
+  font-weight: 600;
+  cursor: pointer;
+
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2); /* 🔥 ADD DEPTH */
+  transition: 0.3s;
+}
+
+.explore-btn-main:hover {
+  transform: scale(1.1);
+}
+
+/* ================= TASKS ================= */
+
+.tasks {
+  padding: 40px;
+}
+
+.tasks h2 {
+  margin-bottom: 15px;
+}
+
+.task-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 20px;
+}
+
+.task-card {
+  display: flex;
+  gap: 15px;
+
+  background: var(--card);
+  padding: 15px;
+  border-radius: 14px;
+
+  box-shadow: 0 6px 15px rgba(0,0,0,0.05);
+  transition: 0.3s;
+}
+
+.task-card:hover {
+  transform: translateY(-5px);
+}
+
+.task-img img {
+  width: 60px;
+  height: 60px;
+}
+
+.task-card h3 {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.task-card p {
+  font-size: 14px;
+  color: #555;
+}
+
+.task-footer {
+  margin-top: 5px;
+  font-size: 12px;
+  color: #888;
+  display: flex;
+  gap: 10px;
+}
+
+/* ================= FOOTER ================= */
+
+.footer {
+  text-align: center;
+  padding: 40px;
+
+  background: #111;
+  color: white;
+}
+
+.footer p {
+  opacity: 0.7;
+  margin: 5px 0;
+}
+
+/* ================= PROFILE POPUP ================= */
+/* ================= PROFILE POPUP (UPDATED MODERN) ================= */
+
+.profile-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.6);
+  backdrop-filter: blur(8px);
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+}
+
+/* 🔥 MODAL CARD */
+.profile-modal {
+  background: #ffffff;
+  width: 700px;
+  max-width: 90%;
+  padding: 30px;
+  border-radius: 16px;
+
+  box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+  animation: fadeUp 0.4s ease;
+}
+
+/* TITLE */
+.profile-modal h2 {
+  font-size: 24px;
+  margin-bottom: 5px;
+}
+
+.profile-modal .subtitle {
+  color: #666;
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+
+/* 🔥 GRID FIX */
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+/* FULL WIDTH */
+.field.full {
+  grid-column: span 2;
+}
+
+/* FIELD */
+.field {
+  display: flex;
+  flex-direction: column;
+}
+
+/* LABEL */
+.field label {
+  font-size: 13px;
+  margin-bottom: 5px;
+  color: #444;
+}
+
+/* 🔥 INPUT DESIGN */
+.field input,
+.field textarea {
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  font-size: 14px;
+  transition: 0.2s;
+  background: #fafafa;
+}
+
+.field input:focus,
+.field textarea:focus {
+  border-color: var(--primary);
+  outline: none;
+  background: #fff;
+  box-shadow: 0 0 0 2px rgba(37,99,235,0.1);
+}
+
+/* TEXTAREA */
+.field textarea {
+  min-height: 80px;
+  resize: none;
+}
+
+/* FILE INPUT */
+.field input[type="file"] {
+  background: none;
+  border: none;
+  padding: 5px 0;
+}
+
+/* 🔥 BUTTON */
+.save-btn {
+  margin-top: 20px;
+  width: 100%;
+  padding: 14px;
+
+  border: none;
+  border-radius: 12px;
+
+  background: linear-gradient(135deg, #2563eb, #3b82f6);
+  color: white;
+
+  font-size: 15px;
+  font-weight: 600;
+
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.save-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(37,99,235,0.4);
+}
+
+/* ================= ANIMATION ================= */
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

@@ -1,0 +1,10 @@
+<div class="profile-card" *ngIf="user">
+<button class="back-btn" (click)="goBack()">⬅ Back</button>
+  <h2>{{ user.first_name }}</h2>
+
+  <p><b>Email:</b> {{ user.email }}</p>
+  <p><b>Skills:</b> {{ user.skills }}</p>
+  <p><b>Experience:</b> {{ user.experience }}</p>
+  <p><b>About:</b> {{ user.description }}</p>
+
+</div>

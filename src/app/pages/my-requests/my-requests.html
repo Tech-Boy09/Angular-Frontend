@@ -1,0 +1,21 @@
+<div class="tasks-page">
+
+  <h2>My Requests</h2>
+
+  <div class="task-grid">
+
+    <div class="task-card" *ngFor="let r of requests">
+
+      <h3>{{ r.title }}</h3>
+      <p>{{ r.location }}</p>
+      <p>Status: {{ r.status }}</p>
+
+      <div *ngIf="r.status === 'ACCEPTED'">
+        <button (click)="openChat(r)">💬 Chat</button>
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

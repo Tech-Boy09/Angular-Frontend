@@ -1,0 +1,58 @@
+<div class="tasks-page">
+
+  <h2>My Tasks</h2>
+
+  <!-- LOADING -->
+  <div *ngIf="loading">
+    Loading tasks...
+  </div>
+
+  <!-- NO TASK -->
+  <div *ngIf="!loading && tasks.length === 0" class="no-task">
+    You haven't created any tasks yet.
+  </div>
+
+  <!-- GRID -->
+  <div class="task-grid">
+
+    <div class="task-card" *ngFor="let task of tasks">
+
+  <!-- IMAGE WRAPPER -->
+  <div class="img-wrapper">
+    <img 
+      [src]="task.picture ? 'http://localhost:5000' + task.picture : 'https://via.placeholder.com/400x200?text=No+Image'"
+    />
+  </div>
+
+  <!-- CONTENT -->
+  <div class="task-content">
+
+    <h3>{{task.title}}</h3>
+
+    <p class="desc">{{task.description}}</p>
+
+    <div class="task-meta">
+      📍 {{task.location}} <br>
+      ⏰ {{task.start_time | date:'medium'}}
+    </div>
+
+    <div class="status">
+      Status:
+      <span [ngClass]="task.status === 'OPEN' ? 'open' : 'closed'">
+        {{task.status}}
+      </span>
+    </div>
+
+    <button 
+      *ngIf="task.status === 'OPEN'" 
+      class="close-btn"
+      (click)="closeTask(task.id)">
+      Close Task
+    </button>
+
+  </div>
+
+</div>
+  </div>
+
+</div>

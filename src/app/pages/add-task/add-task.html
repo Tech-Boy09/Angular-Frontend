@@ -1,0 +1,121 @@
+<div class="page">
+
+  <h1>Create Task</h1>
+
+  <form (ngSubmit)="createTask()" class="task-form">
+
+    <input
+      type="text"
+      placeholder="Task Title"
+      [(ngModel)]="title"
+      name="title"
+      required
+    />
+
+    <textarea
+      placeholder="Task Description"
+      [(ngModel)]="description"
+      name="description"
+      required
+    ></textarea>
+
+    <input
+      type="text"
+      placeholder="Location"
+      [(ngModel)]="location"
+      name="location"
+      required
+    />
+    <input
+  type="number"
+  placeholder="Salary (₹)"
+  [(ngModel)]="salary"
+  name="salary"
+  required
+    />
+
+    <div class="row">
+
+      <input
+        type="datetime-local"
+        [(ngModel)]="start_time"
+        name="start_time"
+        required
+      />
+
+      <input
+        type="datetime-local"
+        [(ngModel)]="end_time"
+        name="end_time"
+      />
+
+    </div>
+    <!-- 🔥 IMAGE UPLOAD -->
+<div class="image-upload">
+  <label>Upload Task Image</label>
+
+  <input
+    type="file"
+    (change)="onFileSelected($event)"
+    accept="image/*"
+  />
+
+  <!-- 🔥 PREVIEW -->
+  <img
+    *ngIf="imagePreview"
+    [src]="imagePreview"
+    class="preview-img"
+  />
+</div>
+
+   
+
+    <button type="submit" [disabled]="loading">
+      {{ loading ? 'Creating...' : 'Create Task' }}
+    </button>
+
+  </form>
+
+
+  <h2>Popular Tasks</h2>
+
+  <div class="task-grid">
+
+   
+
+    <div class="task-card">
+      <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c">
+      <h3>Furniture Assembly</h3>
+      <p>Assemble IKEA furniture items.</p>
+    </div>
+
+    <div class="task-card">
+      <img src="https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc">
+      <h3>Electrical Repair</h3>
+      <p>Fix wiring and install lights.</p>
+    </div>
+
+    <div class="task-card">
+      <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e">
+      <h3>Gardening</h3>
+      <p>Maintain backyard garden.</p>
+    </div>
+
+    <div class="task-card">
+      <img src="https://images.unsplash.com/photo-1581090700227-1e37b190418e">
+      <h3>Painting Work</h3>
+      <p>Paint living room walls.</p>
+    </div>
+
+  
+
+    <div class="task-card">
+      <img src="https://images.unsplash.com/photo-1590650153855-d9e808231d41">
+      <h3>Car Washing</h3>
+      <p>Wash and clean car interior.</p>
+    </div>
+
+
+  </div>
+
+</div>
