@@ -1,9 +1,7 @@
-/* ================= THEME ================= */
 
 :root {
   --primary-color: #2563eb;
 
-  /* LIGHT (GitHub style) */
   --bg-color: #f6f8fa;
   --card-bg: #ffffff;
   --text-color: #24292f;
@@ -12,7 +10,6 @@
   --sidebar-bg: #ffffff;
 }
 
-/* 🌙 DARK MODE (GitHub style) */
 .dark {
   --bg-color: #0d1117;
   --card-bg: #161b22;
@@ -22,7 +19,6 @@
   --sidebar-bg: #010409;
 }
 
-/* ================= GLOBAL ================= */
 
 * {
   box-sizing: border-box;
@@ -37,14 +33,11 @@ body {
   font-family: 'Inter', sans-serif;
 }
 
-/* ================= LAYOUT ================= */
-
 .layout {
   display: flex;
   height: 100vh;
 }
 
-/* ================= SIDEBAR ================= */
 
 .sidebar {
   width: 250px;
@@ -60,7 +53,6 @@ body {
   color: var(--muted-text);
 }
 
-/* MENU */
 
 .menu a {
   padding: 10px 12px;
@@ -79,14 +71,14 @@ body {
   color: white;
 }
 
-/* ================= MAIN ================= */
+
 
 .main {
   flex: 1;
   background: var(--bg-color);
 }
 
-/* ================= HEADER ================= */
+
 
 .header {
   background: var(--card-bg);
@@ -94,7 +86,7 @@ body {
   padding: 20px;
 }
 
-/* ================= USER ================= */
+
 
 .avatar {
   width: 40px;
@@ -107,7 +99,6 @@ body {
   justify-content: center;
 }
 
-/* ================= CARDS ================= */
 
 .card {
   background: var(--card-bg);
@@ -116,7 +107,6 @@ body {
   padding: 20px;
 }
 
-/* ================= BUTTON ================= */
 
 button {
   background: var(--primary-color);
@@ -127,11 +117,63 @@ button {
   cursor: pointer;
 }
 
-/* ================= TASK ================= */
-
 .task-card {
   background: var(--card-bg);
   border: 1px solid var(--border-color);
   border-radius: 8px;
   padding: 12px;
+}
+
+.otp-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+
+  background: rgba(0, 0, 0, 0.6);
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  z-index: 999999;
+}
+
+.otp-modal {
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  width: 320px;
+  text-align: center;
+
+  box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+}
+
+.otp-modal input {
+  width: 100%;
+  padding: 10px;
+  margin-top: 10px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+.otp-actions {
+  margin-top: 15px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.otp-actions button {
+  flex: 1;
+  margin: 5px;
+  padding: 8px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.cancel {
+  background: red;
+  color: white;
 }

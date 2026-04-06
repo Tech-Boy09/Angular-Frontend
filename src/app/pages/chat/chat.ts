@@ -15,9 +15,8 @@ import { Location } from '@angular/common';
 export class Chat implements OnDestroy, AfterViewInit {
 
   taskId: any;
-  userId: any;          // 👉 other user
-  currentUserId: any;   // 👉 logged-in user
-
+  userId: any;          
+  currentUserId: any;   
   messages: any[] = [];
   newMessage = '';
 
@@ -33,7 +32,6 @@ export class Chat implements OnDestroy, AfterViewInit {
     this.taskId = this.route.snapshot.queryParams['task_id'];
     this.userId = this.route.snapshot.queryParams['user_id'];
 
-    // 🔥 GET CURRENT USER
     this.currentUserId = localStorage.getItem('user_id');
 
     this.loadMessages();
@@ -45,18 +43,17 @@ export class Chat implements OnDestroy, AfterViewInit {
     this.scrollToBottom();
   }
 
-  // ✅ LOAD MESSAGES (FIXED)
   loadMessages() {
   this.http.get<any[]>(
-    `http://localhost:5000/api/chat/messages?task_id=${this.taskId}&user_id=${this.currentUserId}`
+    `https://angular-project-backend-kp9i.onrender.com/api/chat/messages?task_id=${this.taskId}&user_id=${this.currentUserId}`
   ).subscribe(res => {
 
     if (JSON.stringify(this.messages) !== JSON.stringify(res)) {
 
-      // ✅ REPLACE THIS LINE
+  
       this.messages = res.map(m => ({
         ...m,
-        is_read: true   // 🔥 mark as read (UI for now)
+        is_read: true  
       }));
 
       setTimeout(() => {
@@ -67,21 +64,18 @@ export class Chat implements OnDestroy, AfterViewInit {
   });
 }
 
-  // 🔽 SCROLL
-  scrollToBottom() {
-    if (this.chatBox) {
-      this.chatBox.nativeElement.scrollTop =
-        this.chatBox.nativeElement.scrollHeight;
-    }
-  }
+scrollToBottom() {
+  setTimeout(() => {
+    this.chatBox.nativeElement.scrollTop =
+      this.chatBox.nativeElement.scrollHeight;
+  }, 100);
+}
 
-  // ✅ SEND MESSAGE (FIXED)
   send() {
     if (!this.newMessage.trim()) return;
 
     const msg = this.newMessage;
 
-    // 🔥 show instantly (correct sender)
    this.messages.push({
   message: msg,
   sender_id: this.currentUserId,
@@ -92,21 +86,19 @@ export class Chat implements OnDestroy, AfterViewInit {
     this.newMessage = '';
     this.scrollToBottom();
 
-    this.http.post('http://localhost:5000/api/chat/send', {
+    this.http.post('https://angular-project-backend-kp9i.onrender.com/api/chat/send', {
       task_id: this.taskId,
-      receiver_id: this.userId,   // 👉 other user
+      receiver_id: this.userId,   
       message: msg
     }).subscribe(() => {
       this.loadMessages();
     });
   }
 
-  // 🔙 BACK
   goBack() {
     this.location.back();
   }
 
-  // 🧹 CLEANUP
   ngOnDestroy() {
     if (this.interval) {
       clearInterval(this.interval);

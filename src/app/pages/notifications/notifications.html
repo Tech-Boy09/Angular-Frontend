@@ -1,14 +1,46 @@
 <div class="notif-page">
 
-  <h2>Notifications</h2>
+  <h2>🔔 Notifications</h2>
 
-  <div *ngIf="notifications.length === 0">
-    No notifications yet
+  <!-- ❌ NO NOTIFICATIONS -->
+  <div *ngIf="notifications.length === 0" class="empty">
+    <p>No notifications yet</p>
   </div>
 
+  <!-- 🔔 LIST -->
   <div *ngFor="let n of notifications" class="notif-card">
-    <p>{{ n.message }}</p>
-    <small>{{ n.created_at | date:'short' }}</small>
+
+    <!-- 💬 CHAT NOTIFICATION -->
+    <div *ngIf="n.type === 'chat'" class="chat-type">
+
+      <div class="notif-header">
+        💬 <strong>{{ n.sender_name || ('User ' + n.sender_id) }}</strong>
+      </div>
+
+      <p class="message">{{ n.message }}</p>
+
+      <button class="chat-btn" (click)="openChat(n)">
+        Open Chat
+      </button>
+
+    </div>
+
+    <!-- 📌 NORMAL NOTIFICATION -->
+    <div *ngIf="n.type !== 'chat'" class="normal-type">
+
+      <div class="notif-header">
+        📌 Notification
+      </div>
+
+      <p class="message">{{ n.message }}</p>
+
+    </div>
+
+    <!-- ⏱ TIME -->
+    <div class="time">
+      {{ n.created_at | date:'medium' }}
+    </div>
+
   </div>
 
 </div>

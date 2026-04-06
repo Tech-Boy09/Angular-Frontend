@@ -7,7 +7,7 @@ export class NotificationService {
   constructor(private http: HttpClient) {}
 
   getNotifications() {
-    return this.http.get('http://localhost:5000/api/notifications', {
+    return this.http.get('https://angular-project-backend-kp9i.onrender.com/api/notifications', {
       headers: {
         Authorization: `Bearer ${localStorage.getItem('token')}`
       }

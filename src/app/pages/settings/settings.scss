@@ -69,6 +69,25 @@ button:hover {
 .purple { background: #7c3aed; }
 .red { background: #dc2626; }
 
+.custom-color {
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  overflow: hidden;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: conic-gradient(red, yellow, green, cyan, blue, magenta, red);
+}
+
+.custom-color input {
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+
 /* SELECT DROPDOWN */
 select {
   width: 100%;

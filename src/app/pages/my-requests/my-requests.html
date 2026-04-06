@@ -7,15 +7,67 @@
     <div class="task-card" *ngFor="let r of requests">
 
       <h3>{{ r.title }}</h3>
-      <p>{{ r.location }}</p>
-      <p>Status: {{ r.status }}</p>
+      <p class="location">📍 {{ r.location }}</p>
 
-      <div *ngIf="r.status === 'ACCEPTED'">
-        <button (click)="openChat(r)">💬 Chat</button>
+      <!-- STATUS -->
+      <p class="status"
+        [ngClass]="{
+          'accepted': r.status === 'ACCEPTED',
+          'rejected': r.status === 'REJECTED',
+          'pending': r.status === 'PENDING',
+          'completed': r.status === 'COMPLETED'
+        }">
+        Status: {{ r.status }}
+      </p>
+
+      <!-- ✅ COMPLETED LABEL -->
+      <p *ngIf="r.status === 'COMPLETED'" class="completed-label">
+        ✅ Task Completed
+      </p>
+
+      <!-- ✅ ACTIONS (ONLY ACCEPTED) -->
+      <div class="actions" *ngIf="r.status === 'ACCEPTED'">
+
+        <button class="chat-btn" (click)="openChat(r)">
+          💬 Chat Now
+        </button>
+
+        <button 
+          class="complete-btn" 
+          (click)="startCompletion(r)"
+          [disabled]="isSendingOtp"
+        >
+          {{ isSendingOtp ? 'Sending OTP...' : '✅ Complete Task' }}
+</button>
+
+      </div>
+
+      <!-- ❌ DISABLED CHAT -->
+      <div class="actions" *ngIf="r.status === 'COMPLETED'">
+
+        <button class="chat-btn disabled">
+          💬 Chat Disabled
+        </button>
+
       </div>
 
     </div>
 
   </div>
 
+  
+
+</div>
+
+<div class="otp-overlay" *ngIf="showOtpModal">
+  <div class="otp-modal">
+    <h3>🔐 Enter OTP</h3>
+
+    <input [(ngModel)]="otp" placeholder="Enter OTP" />
+
+    <div class="otp-actions">
+      <button (click)="verifyOtp()">Verify</button>
+      <button class="cancel" (click)="closeOtp()">Cancel</button>
+    </div>
+  </div>
 </div>

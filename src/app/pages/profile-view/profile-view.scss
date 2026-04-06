@@ -1,8 +1,45 @@
 .profile-card {
-  max-width: 400px;
+  max-width: 1000px;
   margin: 40px auto;
   padding: 20px;
   border-radius: 12px;
   background: white;
   box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+.profile-page {
+  display: flex;
+  justify-content: center;
+  margin-top: 40px;
+}
+
+.profile-card {
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  width: 500px;
+  text-align: center;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.back-btn {
+  margin-bottom: 8px;
+  background: #4f46e5;
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+/* IMAGE */
+.profile-img {
+  margin-bottom: 15px;
+}
+
+.profile-img img {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #4f46e5;
 }

@@ -26,7 +26,7 @@ constructor(
 
   const token = localStorage.getItem('token');
 
-  this.http.get(`http://localhost:5000/api/users/${userId}`, {
+  this.http.get(`https://angular-project-backend-kp9i.onrender.com/api/users/${userId}`, {
     headers: {
       Authorization: `Bearer ${token}`
     }
@@ -60,7 +60,7 @@ constructor(
     }
 
     // 🔔 API CALL (FIXED)
-    this.http.get(`http://localhost:5000/api/users/profile/${userId}`, {
+    this.http.get(`https://angular-project-backend-kp9i.onrender.com/api/users/profile/${userId}`, {
       headers: {
         Authorization: `Bearer ${token}`
       }

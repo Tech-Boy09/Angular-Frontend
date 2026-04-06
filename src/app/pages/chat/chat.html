@@ -1,6 +1,5 @@
 <div class="chat-container">
 
-  <!-- 🔝 HEADER -->
   <div class="top-bar">
     <button class="back-btn" (click)="goBack()">⬅</button>
 
@@ -13,7 +12,6 @@
     </div>
   </div>
 
-  <!-- 💬 CHAT -->
   <div class="chat-box" #chatBox>
 
     <div *ngFor="let msg of messages; let i = index"
@@ -37,9 +35,8 @@
             {{ msg.created_at ? (msg.created_at | date:'shortTime') : '' }}
           </span>
 
-          <!-- ✅ TICKS -->
           <span *ngIf="msg.sender_id == currentUserId" class="ticks">
-            <span [ngClass]="msg.is_read ? 'double blue' : 'double'">✔✔</span>
+            <span [ngClass]="msg.is_read ? 'double blue' : 'double'">✔</span>
           </span>
 
         </div>
@@ -50,7 +47,6 @@
 
   </div>
 
-  <!-- ✍️ INPUT -->
   <div class="chat-input">
 
     <input 

@@ -1,11 +1,13 @@
 <div class="tasks-page">
 
-  <div class="page-header">
-    <h2>Received Requests</h2>
-    <button routerLink="/my-requests">📩 My Requests</button>
-  </div>
+ <div class="page-header">
+  <h2>Received Requests</h2>
 
-  <div *ngIf="requests.length === 0">
+  <button routerLink="/my-requests" class="my-requests-btn">
+    📩 My Requests
+  </button>
+</div>
+  <div *ngIf="requests.length === 0" class="empty">
     No requests yet
   </div>
 
@@ -15,17 +17,50 @@
 
       <h3>{{ r.title }}</h3>
       <p><b>User:</b> {{ r.first_name }}</p>
-      <p>Status: {{ r.status }}</p>
 
-      <button (click)="viewProfile(r)">👁 Profile</button>
+      <!-- STATUS -->
+      <p class="status"
+        [ngClass]="{
+          'accepted': r.request_status === 'ACCEPTED',
+          'rejected': r.request_status === 'REJECTED',
+          'pending': r.request_status === 'PENDING',
+          'completed': r.request_status === 'COMPLETED'
+        }">
+        Status: {{ r.request_status }}
+      </p>
 
-      <div *ngIf="r.status === 'PENDING'">
-        <button (click)="acceptRequest(r.id)">Accept</button>
-        <button (click)="rejectRequest(r.id)">Reject</button>
+      <!-- ✅ COMPLETED LABEL -->
+      <p *ngIf="r.request_status === 'COMPLETED'" class="completed-label">
+        ✅ Task Completed
+      </p>
+
+      <!-- 👁 PROFILE -->
+      <button class="profile-btn" (click)="viewProfile(r)">
+        👁 Profile
+      </button>
+
+      <!-- 🔥 PENDING -->
+      <div *ngIf="r.request_status === 'OPEN'" class="actions">
+        <button class="accept-btn" (click)="acceptRequest(r.id)">
+          Accept
+        </button>
+        <button class="reject-btn" (click)="rejectRequest(r.id)">
+          Reject
+        </button>
       </div>
 
-      <div *ngIf="r.status === 'ACCEPTED'">
-        <button (click)="openChat(r)">💬 Chat</button>
+      <!-- 💬 ACCEPTED -->
+      <div *ngIf="r.request_status === 'ACCEPTED'" class="actions">
+        <button class="chat-btn" (click)="openChat(r)">
+          💬 Chat
+        </button>
+      </div>
+
+      <!-- ❌ COMPLETED -->
+      <div *ngIf="r.request_status === 'COMPLETED'" class="actions">
+        <button class="chat-btn disabled">
+          💬 Chat Disabled
+        </button>
       </div>
 
     </div>

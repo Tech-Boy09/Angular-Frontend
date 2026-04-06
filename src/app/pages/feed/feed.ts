@@ -20,7 +20,6 @@ export class Feed {
 
   requestingTaskId: number | null = null;
 
-  // 🔥 Track requested tasks
   requestedTasks: Set<number> = new Set();
 
   constructor(
@@ -54,15 +53,12 @@ export class Feed {
     });
   }
 
-  // 🔥 Check if already requested
   isRequested(taskId: number): boolean {
     return this.requestedTasks.has(taskId);
   }
 
-  // 🔥 Request Task
   onRequest(taskId: number): void {
 
-    // 🚫 Already requested
     if (this.isRequested(taskId)) {
       this.toastr.info('Already requested this task ⚠️');
       return;
@@ -76,7 +72,6 @@ export class Feed {
       next: () => {
         this.toastr.success('Request sent successfully ✅');
 
-        // 🔥 Mark as requested
         this.requestedTasks.add(taskId);
 
         this.requestingTaskId = null;

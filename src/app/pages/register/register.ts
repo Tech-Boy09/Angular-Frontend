@@ -22,6 +22,7 @@ export class Register {
   loading = false;
   message = '';
   error = '';
+  
 
   // 🔥 PASSWORD TOGGLE
   showPassword = false;
@@ -79,6 +80,12 @@ export class Register {
       }
 
     });
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (!emailRegex.test(this.email)) {
+        alert("Enter valid email ❌");
+        return;
+    }
 
   }
 

@@ -34,7 +34,9 @@ export class Dashboard {
   user: User | null = null;
   tasks: Task[] = [];
 
-  // ✅ Profile Popup
+  
+  completedCount = 0;
+
   showProfilePopup = false;
 
   profile: any = {
@@ -58,14 +60,16 @@ export class Dashboard {
     this.loadTasks();
   }
 
-  // ✅ Load User + Check Profile
+  ngOnInit() {
+    import('../add-task/add-task'); // pre-load
+  }
+
   loadUser() {
-    this.http.get<User>('http://localhost:5000/api/users/me')
+    this.http.get<User>('https://angular-project-backend-kp9i.onrender.com/api/users/me')
       .subscribe({
         next: (res) => {
           this.user = res;
 
-          // 🔥 MAIN LOGIC
           if (!res.is_profile_complete) {
             this.showProfilePopup = true;
           }
@@ -76,12 +80,16 @@ export class Dashboard {
       });
   }
 
-  // ✅ Load Tasks
   loadTasks() {
-    this.http.get<Task[]>('http://localhost:5000/api/tasks/my')
+    this.http.get<Task[]>('https://angular-project-backend-kp9i.onrender.com/api/tasks/my')
       .subscribe({
         next: (res) => {
           this.tasks = res;
+
+          // 🔥 COUNT COMPLETED TASKS
+          this.completedCount = this.tasks.filter(
+            t => t.status === 'COMPLETED'
+          ).length;
         },
         error: () => {
           console.log('No tasks found');
@@ -89,12 +97,10 @@ export class Dashboard {
       });
   }
 
-  // ✅ File Select
   onFileSelect(event: any) {
     this.selectedFile = event.target.files[0];
   }
 
-  // ✅ Save Profile
   saveProfile() {
     const formData = new FormData();
 
@@ -109,11 +115,11 @@ export class Dashboard {
       formData.append('profile_image', this.selectedFile);
     }
 
-    this.http.put('http://localhost:5000/api/users/update-profile', formData)
+    this.http.put('https://angular-project-backend-kp9i.onrender.com/api/users/update-profile', formData)
       .subscribe({
         next: () => {
           this.toastr.success('Profile setup completed!');
-          this.showProfilePopup = false; // ✅ hide popup
+          this.showProfilePopup = false;
         },
         error: () => {
           this.toastr.error('Failed to save profile');
@@ -121,7 +127,6 @@ export class Dashboard {
       });
   }
 
-  // ✅ Logout
   logout() {
     this.auth.logout();
     this.toastr.info("You are successfully logged out!");

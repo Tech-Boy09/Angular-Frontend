@@ -1,13 +1,11 @@
 <div class="layout">
 
-  <!-- 🔥 LEFT EDGE TRIGGER -->
   <div 
     class="sidebar-trigger"
     *ngIf="!isDashboard"
     (mouseenter)="showSidebar()"
   ></div>
 
-  <!-- SIDEBAR -->
   <aside 
     class="sidebar"
     [ngClass]="{ 'hidden': !isSidebarVisible && !isDashboard }"
@@ -15,30 +13,24 @@
     (mouseleave)="hideSidebar()"
   >
 
-    <!-- 🔝 TOP -->
     <div class="top">
 
       <h2>HireHelper</h2>
 
       <nav>
-  <a routerLink="/dashboard" routerLinkActive="active">🏠 Home</a>
-  <a routerLink="/feed" routerLinkActive="active">🔍 Explore Jobs</a>
+        <a routerLink="/dashboard" routerLinkActive="active">🏠 Home</a>
+        <a routerLink="/feed" routerLinkActive="active">🔍 Explore Jobs</a>
 
-  <!-- ✅ NEW ADD TASK -->
-  <a routerLink="/add-task" routerLinkActive="active">➕ Add Task</a>
+        <a routerLink="/add-task" routerLinkActive="active">➕ Add Task</a>
 
-  <a routerLink="/my-tasks" routerLinkActive="active">📋 My Tasks</a>
-  <a routerLink="/requests" routerLinkActive="active">📥 Requests</a>
+        <a routerLink="/my-tasks" routerLinkActive="active">📋 My Tasks</a>
+        <a routerLink="/requests" routerLinkActive="active">📥 Requests</a>
 
-  <!-- ✅ NEW CHAT OPTION -->
-  <a routerLink="/chat-list" routerLinkActive="active">💬 Chats</a>
-
-  <a routerLink="/notifications" routerLinkActive="active">🔔 Notifications</a>
-</nav>
+        <a routerLink="/notifications" routerLinkActive="active">🔔 Notifications</a>
+      </nav>
 
     </div>
 
-    <!-- 🔽 BOTTOM -->
     <div class="bottom">
 
       <a routerLink="/profile" routerLinkActive="active">👤 Profile</a>
@@ -50,10 +42,8 @@
 
   </aside>
 
-  <!-- MAIN -->
   <div class="main" [ngClass]="{ 'full': !isSidebarVisible && !isDashboard }">
 
-    <!-- HEADER -->
     <header class="header">
 
       <div class="left">
@@ -63,58 +53,19 @@
 
       <div class="right">
 
-        <!-- 🔔 NOTIFICATION -->
         <div class="notification-wrapper">
 
-          <button class="bell-btn" (click)="openNotifications()">
+          <button class="bell-btn" (click)="goToNotifications()">
             🔔
             <span *ngIf="notifications.length > 0" class="badge">
               {{ notifications.length }}
             </span>
           </button>
 
-          <!-- 🔽 DROPDOWN -->
-          <div class="notification-dropdown" *ngIf="showDropdown">
-
-            <h4>Notifications</h4>
-
-            <div *ngIf="notifications.length === 0" class="no-notif">
-              No notifications
-            </div>
-
-            <!-- 🔥 UPDATED LOOP -->
-            <div *ngFor="let n of notifications" class="notif-item">
-
-              <!-- 💬 CHAT NOTIFICATION -->
-              <div *ngIf="n.type === 'chat'" class="chat-notif">
-                <p>
-                  💬 
-                  <strong>{{n.sender_name || ('User ' + n.sender_id)}}</strong>: 
-                  {{ n.message }}
-                </p>
-
-                <button class="open-btn" (click)="openChat(n)">
-                  Open Chat
-                </button>
-              </div>
-
-              <!-- 📌 NORMAL NOTIFICATION -->
-              <div *ngIf="n.type !== 'chat'">
-                <p>{{ n.message }}</p>
-              </div>
-
-              <small>{{ n.created_at | date:'short' }}</small>
-
-            </div>
-
-          </div>
-
         </div>
 
-        <!-- 🌙 THEME -->
         <button class="theme-toggle" (click)="toggleTheme()">🌙</button>
 
-        <!-- 👤 USER -->
         <div class="user" *ngIf="user">
           <div class="avatar">
             <img 
@@ -135,7 +86,6 @@
 
     </header>
 
-    <!-- CONTENT -->
     <div class="content">
       <router-outlet></router-outlet>
     </div>

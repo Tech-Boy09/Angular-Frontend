@@ -21,7 +21,6 @@ export interface RequestItem {
 export class RequestsService {
   constructor(private http: HttpClient) {}
 
-  // 🔑 COMMON AUTH HEADER
   private getAuthHeaders() {
     return {
       headers: {
@@ -30,7 +29,6 @@ export class RequestsService {
     };
   }
 
-  // 🔥 SEND REQUEST
   sendRequest(taskId: number): Observable<{ message: string; request: RequestItem }> {
     return this.http.post<{ message: string; request: RequestItem }>(
       `${environment.apiBaseUrl}/api/requests`,
@@ -39,7 +37,6 @@ export class RequestsService {
     );
   }
 
-  // 🔥 MY REQUESTS
   getMyRequests(): Observable<RequestItem[]> {
     return this.http.get<RequestItem[]>(
       `${environment.apiBaseUrl}/api/requests/my`,
@@ -47,7 +44,6 @@ export class RequestsService {
     );
   }
 
-  // 🔥 RECEIVED REQUESTS
   getReceivedRequests(): Observable<RequestItem[]> {
     return this.http.get<RequestItem[]>(
       `${environment.apiBaseUrl}/api/requests/received`,
@@ -55,7 +51,6 @@ export class RequestsService {
     );
   }
 
-  // 🔥 ACCEPT REQUEST
   acceptRequest(id: number) {
     return this.http.put(
       `${environment.apiBaseUrl}/api/requests/accept/${id}`,
@@ -64,7 +59,6 @@ export class RequestsService {
     );
   }
 
-  // 🔥 REJECT REQUEST
   rejectRequest(id: number) {
     return this.http.put(
       `${environment.apiBaseUrl}/api/requests/reject/${id}`,

@@ -4,8 +4,8 @@ import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { ToastrService } from 'ngx-toastr';
-
 import { environment } from '../../../environment';
+import { ChangeDetectorRef } from '@angular/core';
 
 @Component({
   selector: 'app-add-task',
@@ -21,23 +21,33 @@ export class AddTask {
   location = "";
   start_time = "";
   end_time = "";
-
-  // ✅ NEW: SALARY
   salary: number | null = null;
 
-  // 🔥 IMAGE VARIABLES
   selectedFile: File | null = null;
   imagePreview: string | null = null;
 
   loading = false;
+  isPageLoading = true;
+
+  minDateTime = '';
 
   constructor(
     private http: HttpClient,
     private router: Router,
-    private toastr: ToastrService
+    private toastr: ToastrService,
+    private cd: ChangeDetectorRef
   ) {}
 
-  // 🔥 HANDLE IMAGE
+  ngOnInit() {
+    const now = new Date();
+    this.minDateTime = now.toISOString().slice(0, 16);
+
+    setTimeout(() => {
+      this.isPageLoading = false;
+      this.cd.detectChanges();
+    }, 300);
+  }
+
   onFileSelected(event: any) {
     const file = event.target.files[0];
 
@@ -55,6 +65,21 @@ export class AddTask {
   createTask() {
 
     if (this.loading) return;
+
+    const now = new Date();
+    const start = new Date(this.start_time);
+    const end = this.end_time ? new Date(this.end_time) : null;
+
+    if (start < now) {
+      this.toastr.error("Start time cannot be in the past ❌");
+      return;
+    }
+
+    if (end && end <= start) {
+      this.toastr.error("End time must be after start time ❌");
+      return;
+    }
+
     this.loading = true;
 
     const formData = new FormData();
@@ -64,32 +89,26 @@ export class AddTask {
     formData.append('location', this.location);
     formData.append('start_time', this.start_time);
     formData.append('end_time', this.end_time);
-
-    // ✅ ADD SALARY
     formData.append('salary', this.salary ? this.salary.toString() : '0');
 
     if (this.selectedFile) {
       formData.append('image', this.selectedFile);
     }
 
-    this.http.post<{ message: string }>(
-      `${environment.apiBaseUrl}/api/tasks`,
-      formData
-    ).subscribe({
-      next: () => {
-        this.toastr.success('Task created successfully');
-        this.router.navigate(['/my-tasks']);
-      },
-      error: (err) => {
-        const msg = err?.error?.message || 'Failed to create task. Please try again.';
-        this.toastr.error(msg);
-        this.loading = false;
-      },
-      complete: () => {
-        this.loading = false;
-      }
-    });
-
+    this.http.post(`${environment.apiBaseUrl}/api/tasks`, formData)
+      .subscribe({
+        next: () => {
+          this.toastr.success('Task created successfully');
+          this.router.navigate(['/my-tasks']);
+        },
+        error: (err) => {
+          const msg = err?.error?.message || 'Failed to create task';
+          this.toastr.error(msg);
+          this.loading = false;
+        },
+        complete: () => {
+          this.loading = false;
+        }
+      });
   }
-
 }

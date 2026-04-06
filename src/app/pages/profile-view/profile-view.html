@@ -1,5 +1,13 @@
+<div class="profile-page"></div>
 <div class="profile-card" *ngIf="user">
 <button class="back-btn" (click)="goBack()">⬅ Back</button>
+<div class="profile-img">
+      <img 
+        [src]="user.profile_image 
+          ? 'http://localhost:5000' + user.profile_image 
+          : 'assets/default-user.png'" 
+      />
+    </div>
   <h2>{{ user.first_name }}</h2>
 
   <p><b>Email:</b> {{ user.email }}</p>

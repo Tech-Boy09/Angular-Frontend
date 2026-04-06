@@ -3,7 +3,7 @@ import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 
 export interface Task {
-  id: number; // 🔥 IMPORTANT FIX
+  id: number; 
   title: string;
   description: string;
   location: string;
@@ -17,11 +17,10 @@ export interface Task {
 })
 export class TasksService {
 
-  private baseUrl = 'http://localhost:5000/api/tasks';
+  private baseUrl = 'https://angular-project-backend-kp9i.onrender.com/api/tasks';
 
   constructor(private http: HttpClient) {}
 
-  // ✅ FEED
   getFeedTasks(): Observable<Task[]> {
     return this.http.get<Task[]>(`${this.baseUrl}/feed`);
   }

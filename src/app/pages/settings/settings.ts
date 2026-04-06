@@ -16,13 +16,19 @@ export class Settings {
     email: ''
   };
 
-  mode = 'light'; // 🔥 new (light/dark/system)
+  mode = 'light';
 
   ngOnInit() {
     const savedUser = JSON.parse(localStorage.getItem('user') || '{}');
     this.user = savedUser;
 
-    // 🔥 load saved mode
+    // 🔥 LOAD THEME COLOR
+    const savedTheme = localStorage.getItem('theme');
+    if (savedTheme) {
+      document.documentElement.style.setProperty('--primary-color', savedTheme);
+    }
+
+    // 🔥 LOAD MODE
     const savedMode = localStorage.getItem('mode');
     if (savedMode) {
       this.mode = savedMode;
@@ -36,20 +42,26 @@ export class Settings {
     alert("Profile Updated ✅");
   }
 
-  // ✅ COLOR CHANGE
+  // ✅ COLOR CHANGE (preset + custom dono ke liye same function)
   changeTheme(color: string) {
     document.documentElement.style.setProperty('--primary-color', color);
     localStorage.setItem('theme', color);
   }
 
-  // 🔥 NEW: MODE CHANGE (dark/light/system)
+  // 🔥 NEW: CUSTOM COLOR PICKER HANDLE
+  onCustomColor(event: any) {
+    const color = event.target.value;
+    this.changeTheme(color);
+  }
+
+  // 🔥 MODE CHANGE
   changeMode(mode: string) {
     this.mode = mode;
     localStorage.setItem('mode', mode);
     this.applyMode(mode);
   }
 
-  // 🔥 APPLY MODE LOGIC
+  // 🔥 APPLY MODE
   applyMode(mode: string) {
 
     if (mode === 'dark') {
@@ -59,7 +71,6 @@ export class Settings {
       document.documentElement.classList.remove('dark');
     } 
     else {
-      // system mode
       const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
 
       if (prefersDark) {

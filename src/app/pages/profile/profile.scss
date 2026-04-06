@@ -143,3 +143,26 @@ input, textarea {
   color: white;
   border: none;
 }
+
+.edit-profile-btn {
+  margin: 10px 0;
+  background: #710b74;
+  color: white;
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: none;
+}
+
+.save-btn {
+  margin-top: 15px;
+  background: #2563eb;
+  color: white;
+  padding: 10px;
+  border-radius: 8px;
+  width: 100%;
+}
+
+input[readonly], textarea[readonly] {
+  background: #f3f4f6;
+  cursor: not-allowed;
+}

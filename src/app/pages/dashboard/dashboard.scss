@@ -1,4 +1,4 @@
-/* 🌍 ROOT */
+
 :root {
   --primary: #2563eb;   /* BLUE for main CTA */
   --green: #22c55e;
@@ -9,14 +9,12 @@
   --border: #e5e7eb;
 }
 
-/* MAIN */
+
 .dashboard {
   background: var(--bg);
   min-height: 100vh;
   font-family: 'Inter', sans-serif;
 }
-
-/* ================= HERO (IMAGE BASED) ================= */
 
 .hero {
   position: relative;
@@ -33,7 +31,6 @@
   text-align: center;
 }
 
-/* DARK OVERLAY */
 .overlay {
   position: absolute;
   width: 100%;
@@ -41,7 +38,6 @@
   background: rgba(0,0,0,0.6);
 }
 
-/* CONTENT */
 .hero-center {
   position: relative;
   max-width: 700px;
@@ -60,7 +56,6 @@
   opacity: 0.9;
 }
 
-/* MAIN HERO BUTTON */
 .post-main-btn {
   margin-top: 20px;
   padding: 14px 30px;
@@ -82,7 +77,6 @@
   transform: scale(1.08);
 }
 
-/* ================= STATS ================= */
 
 .stats {
   display: grid;
@@ -110,8 +104,6 @@
   transform: translateY(-8px);
 }
 
-/* ================= POST SECTION ================= */
-
 .post-section {
   text-align: center;
   padding: 60px 20px;
@@ -138,7 +130,6 @@
   transform: scale(1.1);
 }
 
-/* ================= EXPLORE SECTION (ONLY GREEN) ================= */
 
 .explore-section {
   background: linear-gradient(135deg, #22c55e, #16a34a);
@@ -150,20 +141,18 @@
   margin-top: 30px;
 }
 
-/* FIX TEXT VISIBILITY */
 .explore-section h2 {
   font-size: 28px;
   font-weight: 700;
-  opacity: 1; /* 🔥 FIX */
+  opacity: 1; 
 }
 
 .explore-section p {
   margin-top: 10px;
-  opacity: 1; /* 🔥 FIX */
+  opacity: 1; 
   font-size: 16px;
 }
 
-/* BUTTON FIX */
 .explore-btn-main {
   margin-top: 20px;
   padding: 14px 30px;
@@ -177,7 +166,7 @@
   font-weight: 600;
   cursor: pointer;
 
-  box-shadow: 0 5px 15px rgba(0,0,0,0.2); /* 🔥 ADD DEPTH */
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2); 
   transition: 0.3s;
 }
 
@@ -185,7 +174,6 @@
   transform: scale(1.1);
 }
 
-/* ================= TASKS ================= */
 
 .tasks {
   padding: 40px;
@@ -240,7 +228,6 @@
   gap: 10px;
 }
 
-/* ================= FOOTER ================= */
 
 .footer {
   text-align: center;
@@ -255,8 +242,6 @@
   margin: 5px 0;
 }
 
-/* ================= PROFILE POPUP ================= */
-/* ================= PROFILE POPUP (UPDATED MODERN) ================= */
 
 .profile-overlay {
   position: fixed;
@@ -273,7 +258,6 @@
   z-index: 999;
 }
 
-/* 🔥 MODAL CARD */
 .profile-modal {
   background: #ffffff;
   width: 700px;
@@ -285,7 +269,6 @@
   animation: fadeUp 0.4s ease;
 }
 
-/* TITLE */
 .profile-modal h2 {
   font-size: 24px;
   margin-bottom: 5px;
@@ -297,14 +280,12 @@
   margin-bottom: 20px;
 }
 
-/* 🔥 GRID FIX */
 .grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 16px;
 }
 
-/* FULL WIDTH */
 .field.full {
   grid-column: span 2;
 }
@@ -378,7 +359,6 @@
   box-shadow: 0 8px 20px rgba(37,99,235,0.4);
 }
 
-/* ================= ANIMATION ================= */
 
 @keyframes fadeUp {
   from {

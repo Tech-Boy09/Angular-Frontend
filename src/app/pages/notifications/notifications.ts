@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
-import { NotificationService } from '../../services/notification.service';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-notifications',
@@ -14,17 +14,21 @@ export class Notifications {
 
   notifications: any[] = [];
 
-  constructor(private http: HttpClient) {}
+  constructor(
+    private http: HttpClient,
+    private router: Router
+  ) {}
 
   ngOnInit() {
     this.loadNotifications();
+    this.markAllAsRead(); // 🔥 important
   }
-  
 
+  // 🔔 LOAD NOTIFICATIONS
   loadNotifications() {
     const token = localStorage.getItem('token');
 
-    this.http.get<any[]>('http://localhost:5000/api/notifications', {
+    this.http.get<any[]>('https://angular-project-backend-kp9i.onrender.com/api/notifications', {
       headers: {
         Authorization: `Bearer ${token}`
       }
@@ -32,4 +36,26 @@ export class Notifications {
       this.notifications = res;
     });
   }
+
+  // ✅ MARK ALL AS READ
+  markAllAsRead() {
+    const token = localStorage.getItem('token');
+
+    this.http.put('https://angular-project-backend-kp9i.onrender.com/api/notifications/read-all', {}, {
+      headers: {
+        Authorization: `Bearer ${token}`
+      }
+    }).subscribe();
+  }
+
+  // 💬 OPEN CHAT
+  openChat(n: any) {
+    this.router.navigate(['/chat'], {
+      queryParams: {
+        task_id: n.task_id,
+        user_id: n.sender_id
+      }
+    });
+  }
+
 }

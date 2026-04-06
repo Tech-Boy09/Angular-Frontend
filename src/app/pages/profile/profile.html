@@ -9,8 +9,21 @@
         class="avatar"
       />
 
-      <input type="file" (change)="onFileSelect($event)" hidden #fileInput>
-      <button class="edit-btn" (click)="fileInput.click()">✏️</button>
+      <!-- 🔥 FILE UPLOAD ONLY IN EDIT MODE -->
+      <input 
+        type="file" 
+        (change)="onFileSelect($event)" 
+        hidden 
+        #fileInput
+      >
+
+      <button 
+        class="edit-btn" 
+        (click)="fileInput.click()" 
+        *ngIf="isEditing"
+      >
+        ✏️
+      </button>
     </div>
 
     <div>
@@ -20,44 +33,58 @@
 
   </div>
 
+  <!-- 🔥 EDIT BUTTON (TOP) -->
+  <button 
+    class="edit-profile-btn" 
+    (click)="enableEdit()" 
+    *ngIf="!isEditing"
+  >
+    ✏️ Edit Profile
+  </button>
+
   <!-- FORM -->
   <div class="profile-card">
 
     <div class="row">
       <div class="field">
         <label>Mobile Number</label>
-        <input [(ngModel)]="profile.mobile">
+        <input [(ngModel)]="profile.mobile" [readonly]="!isEditing">
       </div>
 
       <div class="field">
         <label>Experience</label>
-        <input [(ngModel)]="profile.experience">
+        <input [(ngModel)]="profile.experience" [readonly]="!isEditing">
       </div>
     </div>
 
     <div class="row">
       <div class="field">
         <label>Address</label>
-        <input [(ngModel)]="profile.address">
+        <input [(ngModel)]="profile.address" [readonly]="!isEditing">
       </div>
 
       <div class="field">
         <label>Present Address</label>
-        <input [(ngModel)]="profile.present_address">
+        <input [(ngModel)]="profile.present_address" [readonly]="!isEditing">
       </div>
     </div>
 
     <div class="field">
       <label>Skills</label>
-      <input [(ngModel)]="profile.skills">
+      <input [(ngModel)]="profile.skills" [readonly]="!isEditing">
     </div>
 
     <div class="field">
       <label>Description</label>
-      <textarea [(ngModel)]="profile.description"></textarea>
+      <textarea [(ngModel)]="profile.description" [readonly]="!isEditing"></textarea>
     </div>
 
-    <button class="save-btn" (click)="updateProfile()">
+    <!-- 🔥 SAVE BUTTON ONLY WHEN EDITING -->
+    <button 
+      class="save-btn" 
+      (click)="updateProfile()" 
+      *ngIf="isEditing"
+    >
       Update Profile
     </button>
 

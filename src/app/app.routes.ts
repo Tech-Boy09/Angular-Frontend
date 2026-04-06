@@ -13,31 +13,20 @@ import { Settings } from './pages/settings/settings';
 import { Profile } from './pages/profile/profile';
 import { Notifications } from './pages/notifications/notifications';
 
-// ✅ NEW IMPORTS (IMPORTANT)
 import { Chat } from './pages/chat/chat';
-// ✅ NEW IMPORT
-import { ChatList } from './pages/chat-list/chat-list';
 import { ProfileView } from './pages/profile-view/profile-view';
-
-// 👉 If you already have profile/notifications pages, import them
-// otherwise we will create later
-// import { Profile } from './pages/profile/profile';
-// import { Notifications } from './pages/notifications/notifications';
 
 import { authGuard } from './core/auth-guard';
 import { DashboardLayout } from './layout/dashboard-layout/dashboard-layout';
 
 export const routes: Routes = [
 
-  // Default
   { path: '', redirectTo: 'login', pathMatch: 'full' },
 
-  // Auth pages
   { path: 'register', component: Register },
   { path: 'login', component: Login },
   { path: 'verify-otp', component: VerifyOtp },
 
-  // 🔥 Layout (Protected + Sidebar)
   {
     path: '',
     component: DashboardLayout,
@@ -45,7 +34,11 @@ export const routes: Routes = [
     children: [
 
       { path: 'dashboard', component: Dashboard },
-      { path: 'add-task', component: AddTask },
+      {
+        path: 'add-task',
+        loadComponent: () =>
+        import('./pages/add-task/add-task').then(m => m.AddTask)
+},
       { path: 'my-tasks', component: MyTasks },
       { path: 'feed', component: Feed },
       { path: 'my-requests', component: MyRequests },
@@ -55,15 +48,9 @@ export const routes: Routes = [
 
       { path: 'notifications', component: Notifications },
 
-      // ✅ NEW ROUTES (VERY IMPORTANT)
       { path: 'chat', component: Chat },
-       { path: 'chat-list', component: ChatList },
       { path: 'profile-view', component: ProfileView },
-
-      // 👉 OPTIONAL (only if you have these pages)
-      // { path: 'profile', component: Profile },
-      // { path: 'notifications', component: Notifications },
-
+    
     ]
   }
 

@@ -1,4 +1,7 @@
 import {
+  BrowserDomAdapter,
+  BrowserGetTestability,
+  BrowserModule,
   By,
   DomSanitizer,
   DomSanitizerImpl,
@@ -8,40 +11,37 @@ import {
   HammerGesturesPlugin,
   HammerModule,
   HydrationFeatureKind,
+  KeyEventsPlugin,
   Meta,
   Title,
   VERSION,
+  bootstrapApplication,
+  createApplication,
   disableDebugTools,
   enableDebugTools,
+  platformBrowser,
   provideClientHydration,
+  provideProtractorTestingSupport,
   withEventReplay,
   withHttpTransferCacheOptions,
   withI18nSupport,
   withIncrementalHydration,
   withNoHttpTransferCache
-} from "./chunk-AKS56J77.js";
+} from "./chunk-BWPBKWYX.js";
+import "./chunk-XHKSLNI5.js";
 import {
-  BrowserDomAdapter,
-  BrowserGetTestability,
-  BrowserModule,
   DomEventsPlugin,
   DomRendererFactory2,
   EVENT_MANAGER_PLUGINS,
   EventManager,
   EventManagerPlugin,
-  KeyEventsPlugin,
   REMOVE_STYLES_ON_COMPONENT_DESTROY,
-  SharedStylesHost,
-  bootstrapApplication,
-  createApplication,
-  platformBrowser,
-  provideProtractorTestingSupport
-} from "./chunk-IXJO3L76.js";
-import "./chunk-BMLCO7J4.js";
-import "./chunk-WG2FERVC.js";
+  SharedStylesHost
+} from "./chunk-MRAWE3HT.js";
+import "./chunk-MR6FAHA6.js";
 import {
   getDOM
-} from "./chunk-K4KZQNAF.js";
+} from "./chunk-UINBTAJO.js";
 import "./chunk-YPGDO6BA.js";
 import "./chunk-4YCCEXQQ.js";
 import "./chunk-J46EEYGT.js";

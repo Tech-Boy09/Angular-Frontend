@@ -17,6 +17,9 @@ export class Profile {
   selectedFile: File | null = null;
   previewImage: any = null;
 
+  // 🔥 NEW: EDIT MODE
+  isEditing = false;
+
   constructor(
     private http: HttpClient,
     private toastr: ToastrService
@@ -26,18 +29,26 @@ export class Profile {
 
   // ✅ LOAD PROFILE
   loadProfile() {
-    this.http.get<any>('http://localhost:5000/api/users/me')
+    this.http.get<any>('https://angular-project-backend-kp9i.onrender.com/api/users/me')
       .subscribe(res => {
         this.profile = res;
 
         if (res.profile_image) {
-          this.previewImage = `http://localhost:5000${res.profile_image}`;
+          this.previewImage = `https://angular-project-backend-kp9i.onrender.com${res.profile_image}`;
         }
       });
   }
 
-  // ✅ FILE SELECT
+  // 🔥 ENABLE EDIT
+  enableEdit() {
+    this.isEditing = true;
+  }
+
+  // ✅ FILE SELECT (ONLY IF EDIT MODE)
   onFileSelect(event: any) {
+
+    if (!this.isEditing) return;
+
     const file = event.target.files[0];
     if (!file) return;
 
@@ -52,6 +63,7 @@ export class Profile {
 
   // ✅ UPDATE PROFILE
   updateProfile() {
+
     const formData = new FormData();
 
     formData.append('mobile', this.profile.mobile || '');
@@ -65,22 +77,26 @@ export class Profile {
       formData.append('profile_image', this.selectedFile);
     }
 
-    this.http.put('http://localhost:5000/api/users/update-profile', formData)
+    this.http.put('https://angular-project-backend-kp9i.onrender.com/api/users/update-profile', formData)
       .subscribe({
         next: () => {
-  this.toastr.success('Profile updated!');
+          this.toastr.success('Profile updated!');
 
-  // 🔥 RELOAD USER FROM SERVER
-  this.http.get<any>('http://localhost:5000/api/users/me')
-    .subscribe(res => {
-      localStorage.setItem('user', JSON.stringify(res));
-    });
+          // 🔥 save updated user
+          this.http.get<any>('https://angular-project-backend-kp9i.onrender.com/api/users/me')
+            .subscribe(res => {
+              localStorage.setItem('user', JSON.stringify(res));
+            });
 
-  this.loadProfile();
-},
+          this.loadProfile();
+
+          // 🔥 BACK TO READ MODE
+          this.isEditing = false;
+        },
         error: () => {
           this.toastr.error('Update failed');
         }
       });
   }
+
 }

@@ -1,36 +1,46 @@
 <div class="auth-page">
+
+  <!-- LEFT SIDE (branding) -->
+  <div class="auth-visual">
+    <div class="visual-content">
+    <img src="http://localhost:5000\uploads\a.png" alt="Hiring Illustration" />
+    <h1>HireHelper 🚀</h1>
+    <p>Smart Hiring & Job Matching Platform</p>
+    </div>
+  </div>
+  
+  <div class="bubble"></div>
+<div class="bubble"></div>
+<div class="bubble"></div>
+<div class="bubble"></div>
+<div class="bubble"></div>
+
   <div class="auth-card">
-    <h2>HireHelper – Login</h2>
-    <p class="subtitle">Sign in to access your task dashboard.</p>
 
-    <form (ngSubmit)="onSubmit()" #loginForm="ngForm" novalidate>
+    <!-- ================= LOGIN ================= -->
+    <ng-container *ngIf="view === 'login'">
 
-      <!-- EMAIL -->
-      <div class="form-group">
-        <label for="email">Email</label>
-        <input
-          id="email"
-          type="email"
-          name="email"
-          [(ngModel)]="email"
-          required
-        />
-      </div>
+      <h2>Welcome back 👋</h2>
+      <p class="subtitle">Sign in to continue</p>
 
-      <!-- PASSWORD WITH EYE -->
-      <div class="form-group password-field">
-        <label for="password">Password</label>
+      <form (ngSubmit)="onSubmit()" novalidate>
 
-        <input
-          id="password"
-          [type]="showPassword ? 'text' : 'password'"
-          name="password"
-          [(ngModel)]="password"
-          required
-        />
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" [(ngModel)]="email" name="email" required />
+        </div>
 
-        <!-- 👁️ ICON -->
-        <span class="eye-icon" (click)="togglePassword()">
+        <div class="form-group password-field">
+          <label>Password</label>
+
+          <input
+            [type]="showPassword ? 'text' : 'password'"
+            [(ngModel)]="password"
+            name="password"
+            required
+          />
+
+          <span class="eye-icon" (click)="togglePassword()">
           <svg *ngIf="!showPassword" xmlns="http://www.w3.org/2000/svg" 
       width="20" height="20" fill="none" stroke="currentColor" 
       stroke-width="2" viewBox="0 0 24 24">
@@ -47,22 +57,79 @@
       <path d="M9.53 9.53A3 3 0 0012 15a3 3 0 002.47-5.47"/>
     </svg>
         </span>
+
+        </div>
+
+        <div class="forgot">
+          <a (click)="view='forgot'">Forgot password?</a>
+        </div>
+
+        <div *ngIf="error" class="alert error">{{ error }}</div>
+
+        <button type="submit" [disabled]="loading">
+          {{ loading ? 'Logging in...' : 'Login' }}
+        </button>
+
+      </form>
+
+      <p class="switch-link">
+        Don’t have an account?
+        <a (click)="goToRegister()">Register</a>
+      </p>
+
+    </ng-container>
+
+
+    <!-- ================= FORGOT ================= -->
+    <ng-container *ngIf="view === 'forgot'">
+
+      <h2>Forgot Password 🔐</h2>
+      <p class="subtitle">Enter your email to receive reset link</p>
+
+      <div class="form-group">
+        <input type="email" [(ngModel)]="email" placeholder="Enter email" />
       </div>
 
-      <!-- ERROR -->
-      <div *ngIf="error" class="alert error">{{ error }}</div>
+      <button (click)="sendReset()">Send Reset Link</button>
 
-      <!-- BUTTON -->
-      <button type="submit" [disabled]="loading">
-        {{ loading ? 'Logging in...' : 'Login' }}
-      </button>
+      <p *ngIf="message" class="success">{{ message }}</p>
 
-    </form>
+      <div class="back-link">
+        <a (click)="view='login'">← Back to login</a>
+      </div>
 
-    <!-- SWITCH -->
-    <p class="switch-link">
-      Don’t have an account?
-      <a (click)="goToRegister()">Register</a>
-    </p>
+    </ng-container>
+
+
+    <!-- ================= RESET ================= -->
+    <ng-container *ngIf="view === 'reset'">
+
+      <h2>Reset Password 🔑</h2>
+      <p class="subtitle">Create a new password</p>
+      <!-- OTP FIELD -->
+    <input
+      type="text"
+      placeholder="Enter OTP"
+      [(ngModel)]="otp"
+      name="otp"
+      class="input"
+    />
+
+      <div class="form-group">
+        <input type="password" [(ngModel)]="newPassword" placeholder="New password" />
+      </div>
+
+      <div class="form-group">
+        <input type="password" [(ngModel)]="confirmPassword" placeholder="Confirm password" />
+      </div>
+
+      <button (click)="resetPassword()">Reset Password</button>
+
+      <div class="back-link">
+        <a (click)="view='login'">← Back to login</a>
+      </div>
+
+    </ng-container>
+
   </div>
 </div>

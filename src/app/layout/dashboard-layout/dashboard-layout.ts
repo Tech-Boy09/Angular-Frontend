@@ -22,15 +22,12 @@ export class DashboardLayout {
     profile_image: ''
   };
 
-  // 🔔 NOTIFICATIONS
   notifications: any[] = [];
-  showDropdown = false;
 
-  // 🔥 SIDEBAR CONTROL
   isSidebarVisible = true;
   isDashboard = true;
 
-  notifInterval: any; // ✅ for cleanup
+  notifInterval: any;
 
   constructor(
     private router: Router,
@@ -44,7 +41,6 @@ export class DashboardLayout {
     this.loadUser();
     this.loadNotifications();
 
-    // 🌙 THEME
     const savedMode = localStorage.getItem('mode');
 
     if (savedMode === 'dark') {
@@ -60,12 +56,10 @@ export class DashboardLayout {
       }
     }
 
-    // 🔁 AUTO REFRESH NOTIFICATIONS
     this.notifInterval = setInterval(() => {
       this.loadNotifications();
     }, 4000);
 
-    // 🔥 SIDEBAR ROUTE LOGIC
     this.router.events
       .pipe(filter(event => event instanceof NavigationEnd))
       .subscribe(() => {
@@ -81,7 +75,6 @@ export class DashboardLayout {
       });
   }
 
-  // 🔥 LOAD USER
   loadUser() {
     const token = localStorage.getItem('token');
 
@@ -100,7 +93,6 @@ export class DashboardLayout {
     });
   }
 
-  // 🔔 LOAD NOTIFICATIONS
   loadNotifications() {
     const token = localStorage.getItem('token');
 
@@ -118,25 +110,21 @@ export class DashboardLayout {
     });
   }
 
-  // 🔔 TOGGLE DROPDOWN (FIXED)
-  openNotifications() {
-    this.showDropdown = !this.showDropdown;
-  }
-
-  // 💬 OPEN CHAT (🔥 NEW)
-  openChat(n: any) {
-
+  goToNotifications() {
     const token = localStorage.getItem('token');
 
-    // ✅ Mark all as read when opening chat
+    this.router.navigate(['/notifications']);
+
+    this.notifications = [];
+
     this.http.put(`${environment.apiBaseUrl}/api/notifications/read-all`, {}, {
       headers: {
         Authorization: `Bearer ${token}`
       }
     }).subscribe();
+  }
 
-    this.showDropdown = false;
-
+  openChat(n: any) {
     this.router.navigate(['/chat'], {
       queryParams: {
         task_id: n.task_id,
@@ -145,7 +133,6 @@ export class DashboardLayout {
     });
   }
 
-  // 🔥 SIDEBAR
   showSidebar() {
     if (!this.isDashboard) {
       this.isSidebarVisible = true;
@@ -158,7 +145,7 @@ export class DashboardLayout {
     }
   }
 
-  // 🌙 THEME
+
   toggleTheme() {
     const isDark = document.documentElement.classList.contains('dark');
 
@@ -171,7 +158,7 @@ export class DashboardLayout {
     }
   }
 
-  // 🚪 LOGOUT
+
   logout() {
     this.auth.logout();
     localStorage.removeItem('user');
@@ -180,7 +167,6 @@ export class DashboardLayout {
     this.router.navigate(['/login']);
   }
 
-  // 🧹 CLEANUP
   ngOnDestroy() {
     if (this.notifInterval) {
       clearInterval(this.notifInterval);

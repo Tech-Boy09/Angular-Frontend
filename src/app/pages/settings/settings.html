@@ -1,17 +1,7 @@
 <div class="settings">
 
   <h2>Settings</h2>
-
-  <!-- PROFILE -->
-  <div class="card">
-    <h3>Profile</h3>
-
-    <input [(ngModel)]="user.first_name" placeholder="Name" />
-    <input [(ngModel)]="user.email" placeholder="Email" />
-
-    <button (click)="updateProfile()">Update Profile</button>
-  </div>
-
+  
   <!-- THEME COLOR -->
   <div class="card">
     <h3>Theme Color</h3>
@@ -23,6 +13,10 @@
       <span class="color green" (click)="changeTheme('#16a34a')"></span>
       <span class="color purple" (click)="changeTheme('#7c3aed')"></span>
       <span class="color red" (click)="changeTheme('#dc2626')"></span>
+      <label class="custom-color">
+    
+    <input type="color" (input)="onCustomColor($event)" />
+  </label>
     </div>
   </div>
 

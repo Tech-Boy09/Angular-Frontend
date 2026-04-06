@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router, RouterModule } from '@angular/router';
 import { RequestsService } from '../../services/requests.service';
+import { HttpClient } from '@angular/common/http'; // ✅ ADD THIS
 
 @Component({
   selector: 'app-requests',
@@ -15,19 +16,52 @@ export class Requests {
 
   constructor(
     private service: RequestsService,
-    private router: Router
+    private router: Router,
+    private http: HttpClient // ✅ ADD THIS
   ) {}
 
   ngOnInit() {
-    this.service.getReceivedRequests().subscribe(res => this.requests = res);
+    this.loadRequests();
   }
 
+  // 🔥 LOAD FUNCTION (missing tha)
+  loadRequests() {
+    this.service.getReceivedRequests()
+      .subscribe(res => this.requests = res);
+  }
+
+  // ✅ ACCEPT
   acceptRequest(id: number) {
-    this.service.acceptRequest(id).subscribe(() => this.ngOnInit());
+    console.log("Accept clicked:", id);
+
+    this.http.put(`https://angular-project-backend-kp9i.onrender.com/api/requests/accept/${id}`, {})
+      .subscribe({
+        next: () => {
+          alert("Accepted ✅");
+          this.loadRequests();
+        },
+        error: (err) => {
+          console.error(err);
+          alert("Error ❌");
+        }
+      });
   }
 
+  // ❌ REJECT
   rejectRequest(id: number) {
-    this.service.rejectRequest(id).subscribe(() => this.ngOnInit());
+    console.log("Reject clicked:", id);
+
+    this.http.put(`https://angular-project-backend-kp9i.onrender.com/api/requests/reject/${id}`, {})
+      .subscribe({
+        next: () => {
+          alert("Rejected ❌");
+          this.loadRequests();
+        },
+        error: (err) => {
+          console.error(err);
+          alert("Error ❌");
+        }
+      });
   }
 
   openChat(r: any) {

@@ -2,7 +2,10 @@ import { ApplicationConfig, provideZoneChangeDetection, importProvidersFrom } fr
 import { provideRouter } from '@angular/router';
 import { provideHttpClient, withInterceptors } from '@angular/common/http';
 import { FormsModule } from '@angular/forms';
-import { provideAnimations } from '@angular/platform-browser/animations';
+
+// 🔥 FIXED
+import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
+
 import { provideToastr } from 'ngx-toastr';
 
 import { routes } from './app.routes';
@@ -12,11 +15,14 @@ export const appConfig: ApplicationConfig = {
   providers: [
     provideZoneChangeDetection({ eventCoalescing: true }),
     provideRouter(routes),
+
     provideHttpClient(withInterceptors([authInterceptor])),
 
     importProvidersFrom(FormsModule),
 
-    provideAnimations(),   // ✅ Required for toastr
+    // 🔥 FIXED ANIMATION
+    provideAnimationsAsync(),
+
     provideToastr({
       positionClass: 'toast-top-right',
       preventDuplicates: true,

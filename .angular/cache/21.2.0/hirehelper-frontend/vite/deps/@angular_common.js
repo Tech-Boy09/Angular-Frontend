@@ -89,7 +89,7 @@ import {
   provideImgixLoader,
   provideNetlifyLoader,
   registerLocaleData
-} from "./chunk-WG2FERVC.js";
+} from "./chunk-MR6FAHA6.js";
 import {
   BrowserPlatformLocation,
   DomAdapter,
@@ -99,7 +99,7 @@ import {
   getDOM,
   parseCookieValue,
   setRootDomAdapter
-} from "./chunk-K4KZQNAF.js";
+} from "./chunk-UINBTAJO.js";
 import {
   DOCUMENT,
   IMAGE_CONFIG

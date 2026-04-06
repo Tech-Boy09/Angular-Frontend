@@ -2,34 +2,28 @@
 
   <h2 class="heading">Explore Tasks</h2>
 
-  <!-- 🔥 LOADING -->
   <div *ngIf="loading" class="loading-state">
     <div class="spinner"></div>
     <p>Loading tasks...</p>
   </div>
 
-  <!-- 🔥 ERROR -->
   <div *ngIf="!loading && errorMessage" class="error-message">
     {{ errorMessage }}
   </div>
 
-  <!-- 🔥 NO TASK -->
   <div *ngIf="!loading && tasks.length === 0" class="no-task">
     No tasks available.
   </div>
 
-  <!-- 🔥 TASK GRID -->
   <div *ngIf="!loading && tasks.length > 0" class="task-grid">
 
     <div class="task-card" *ngFor="let task of tasks">
 
-      <!-- 🔥 IMAGE -->
       <img 
         [src]="task.picture ? 'http://localhost:5000' + task.picture : 'https://via.placeholder.com/400x200?text=No+Image'"
         class="task-img"
       />
 
-      <!-- 🔥 CONTENT -->
       <div class="task-content">
 
         <h3 class="title">{{ task.title }}</h3>
@@ -54,7 +48,6 @@
           </span>
         </p>
 
-        <!-- 🔥 REQUEST BUTTON -->
         <button
           class="request-btn"
           (click)="onRequest(task.id)"

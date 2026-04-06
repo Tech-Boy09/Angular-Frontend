@@ -1,4 +1,4 @@
 export const environment = {
-  apiBaseUrl: 'http://localhost:5000',
+  apiBaseUrl: 'https://angular-project-backend-kp9i.onrender.com',
 };
 

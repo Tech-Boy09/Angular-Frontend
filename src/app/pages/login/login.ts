@@ -14,20 +14,25 @@ import { ToastrService } from 'ngx-toastr';
 })
 export class Login {
 
+  otp = '';
   email = '';
   password = '';
   loading = false;
   error = '';
 
-  // 🔥 NEW: PASSWORD TOGGLE
   showPassword = false;
+
+  view: 'login' | 'forgot' | 'reset' = 'login';
+
+  newPassword = '';
+  confirmPassword = '';
+  message = '';
 
   constructor(
     private auth: Auth,
     private router: Router,
     private toastr: ToastrService
   ) {}
-
   // 🔥 TOGGLE FUNCTION
   togglePassword() {
     this.showPassword = !this.showPassword;
@@ -76,6 +81,52 @@ export class Login {
     });
 
   }
+  sendReset() {
+
+    if (!this.email) {
+      this.toastr.error('Enter email');
+      return;
+    }
+
+    this.auth.forgotPassword(this.email).subscribe({
+      next: () => {
+        this.message = 'Reset link sent to your email 📩';
+        this.toastr.success('Check your email');
+        this.view = 'reset';
+      },
+      error: () => {
+        this.toastr.error('Failed to send reset link');
+      }
+    });
+  }
+
+  resetPassword() {
+
+    if (!this.newPassword || !this.confirmPassword || !this.otp) {
+      this.toastr.error('All fields required');
+      return;
+    }
+
+    if (this.newPassword !== this.confirmPassword) {
+      this.toastr.error('Passwords do not match');
+      return;
+    }
+
+    this.auth.resetPassword({
+      email: this.email,
+      password: this.newPassword,
+      otp: this.otp
+    }).subscribe({
+      next: () => {
+        this.toastr.success('Password updated');
+        this.view = 'login';
+      },
+      error: () => {
+        this.toastr.error('Reset failed');
+      }
+    });
+  }
+
 
   goToRegister() {
     this.router.navigate(['/register']);

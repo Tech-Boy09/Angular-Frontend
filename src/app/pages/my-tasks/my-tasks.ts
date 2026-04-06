@@ -32,7 +32,7 @@ export class MyTasks {
       }
     };
 
-    this.http.get<any[]>("http://localhost:5000/api/tasks/my", headers)
+    this.http.get<any[]>("https://angular-project-backend-kp9i.onrender.com/api/tasks/my", headers)
       .subscribe({
         next: (data) => {
           this.tasks = data;
@@ -53,7 +53,7 @@ export class MyTasks {
       }
     };
 
-    this.http.put(`http://localhost:5000/api/tasks/${id}/status`, {}, headers)
+    this.http.put(`https://angular-project-backend-kp9i.onrender.com/api/tasks/${id}/status`, {}, headers)
       .subscribe({
         next: () => {
           this.toastr.success("Task closed successfully ✅");
