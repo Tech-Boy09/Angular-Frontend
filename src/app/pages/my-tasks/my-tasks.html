@@ -19,8 +19,8 @@
 
   <!-- IMAGE WRAPPER -->
   <div class="img-wrapper">
-    <img 
-      [src]="task.picture ? 'http://localhost:5000' + task.picture : 'https://via.placeholder.com/400x200?text=No+Image'"
+    <img
+  [src]="task.picture ? task.picture : 'https://via.placeholder.com/400x200?text=No+Image'"
     />
   </div>
 

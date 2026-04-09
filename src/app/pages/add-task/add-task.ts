@@ -88,9 +88,15 @@ export class AddTask {
     formData.append('description', this.description);
     formData.append('location', this.location);
     formData.append('start_time', this.start_time);
-    formData.append('end_time', this.end_time);
+
+    // ✅ FIX: empty end_time mat bhej
+    if (this.end_time) {
+      formData.append('end_time', this.end_time);
+    }
+
     formData.append('salary', this.salary ? this.salary.toString() : '0');
 
+    // ✅ IMPORTANT: Cloudinary ke liye same field name
     if (this.selectedFile) {
       formData.append('image', this.selectedFile);
     }
@@ -98,7 +104,7 @@ export class AddTask {
     this.http.post(`${environment.apiBaseUrl}/api/tasks`, formData)
       .subscribe({
         next: () => {
-          this.toastr.success('Task created successfully');
+          this.toastr.success('Task created successfully 🚀');
           this.router.navigate(['/my-tasks']);
         },
         error: (err) => {

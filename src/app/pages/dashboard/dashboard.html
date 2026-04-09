@@ -1,28 +1,18 @@
 <div class="dashboard">
 
   <section class="hero">
-
     <div class="overlay"></div>
-
     <div class="hero-center">
-
       <h1>
         Find freelancers who can help you build what's next 🚀
       </h1>
-
       <p>
         Post tasks, hire helpers, and get work done faster with HireHelper.
       </p>
-
-      
-
     </div>
-
   </section>
 
-
   <section class="stats">
-
     <div class="card">
       <h2>{{tasks.length}}</h2>
       <p>Total Tasks</p>
@@ -37,34 +27,25 @@
       <h2>{{ completedCount }}</h2>
       <p>Completed</p>
     </div>
-
   </section>
 
-
   <section class="post-section">
-
     <h2>Need help with something?</h2>
-
     <button routerLink="/add-task" class="post-btn">
       ➕ Post Your Task
     </button>
-
   </section>
 
   <section class="explore-section">
-
     <h2>Explore Jobs & Opportunities</h2>
     <p>Find tasks that match your skills and start earning.</p>
 
     <button routerLink="/feed" class="explore-btn-main">
       🔍 Explore Jobs
     </button>
-
   </section>
 
-
   <section class="tasks">
-
     <h2>Recent Tasks</h2>
 
     <div *ngIf="tasks.length === 0" class="empty">
@@ -72,7 +53,6 @@
     </div>
 
     <div class="task-grid">
-
       <div *ngFor="let task of tasks" class="task-card">
 
         <div class="task-img">
@@ -90,18 +70,13 @@
         </div>
 
       </div>
-
     </div>
-
   </section>
 
   <footer class="footer">
-
     <h3>HireHelper</h3>
     <p>Connecting people with trusted helpers for everyday tasks.</p>
-
     <small>© 2026 HireHelper • All rights reserved</small>
-
   </footer>
 
 </div>
@@ -158,9 +133,10 @@
           <textarea [(ngModel)]="profile.description" name="description"></textarea>
         </div>
 
+        <!-- 🔥 ONLY CHANGE HERE -->
         <div class="field full">
           <label>Profile Image</label>
-          <input type="file" (change)="onFileSelect($event)" />
+          <input type="file" name="profile_image" (change)="onFileSelect($event)" />
         </div>
 
       </div>

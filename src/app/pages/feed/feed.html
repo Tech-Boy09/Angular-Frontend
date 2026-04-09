@@ -19,9 +19,9 @@
 
     <div class="task-card" *ngFor="let task of tasks">
 
-      <img 
-        [src]="task.picture ? 'http://localhost:5000' + task.picture : 'https://via.placeholder.com/400x200?text=No+Image'"
-        class="task-img"
+      <img
+          [src]="task.picture ? task.picture : 'https://via.placeholder.com/400x200?text=No+Image'"
+          class="task-img"
       />
 
       <div class="task-content">
